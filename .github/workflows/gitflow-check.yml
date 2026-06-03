@@ -1,0 +1,16 @@
+name: GitFlow Validation
+
+on:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Validate feature branch target
+        run: |
+          if [[ "${{ github.head_ref }}" == feature/* && "${{ github.base_ref }}" != "develop" ]]; then
+            echo "Feature branches must target develop"
+            exit 1
+          fi
